@@ -1,46 +1,51 @@
 import './App.css';
+import Tarjeta from './Tarjeta';
+
+const personas = [
+  {
+    nombre: 'Juan Perez',
+    carrera: 'Ingenieria en Sistemas',
+    edad: 17,
+    imagen: 'https://randomuser.me/api/portraits/men/1.jpg',
+  },
+  {
+    nombre: 'Maria Gomez',
+    carrera: 'Medicina',
+    edad: 27,
+    imagen: 'https://randomuser.me/api/portraits/women/1.jpg',
+  },
+  {
+    nombre: 'Carlos Rodriguez',
+    carrera: 'Derecho',
+    edad: 22,
+    imagen: 'https://randomuser.me/api/portraits/men/2.jpg',
+  },
+  {
+    nombre: 'Ana Martinez',
+    carrera: 'Arquitectura',
+    edad: 19,
+    imagen: 'https://randomuser.me/api/portraits/women/2.jpg',
+  },
+];
 
 function App() {
-  const nombre = "Joel Narvaez";
-  const carrera = "Ing en Sistemas Computacionales";
-  const edad = 21;
-
-  const mensaje = edad >= 18 ? "Eres mayor de edad" : "Eres menor de edad";
-
   return (
-    <div className="profile-container">
-      <div className="profile-card">
-
-        <div className="image-section">
-          <img src="/imagenes/foto.png" alt="Mi foto" />
-        </div>
-
-        <div className="info-section">
-
-          <div className="profile-header">
-            <h2 className="profile-name">{nombre}</h2>
-            <span className="profile-occupation">{carrera}</span>
-          </div>
-
-          <div className="details-grid">
-            <div className="detail-box">
-              <span className="detail-label">Edad</span>
-              <span className="detail-value">{edad} 🙂</span>
-            </div>
-
-            <div className="detail-box">
-              <span className="detail-label">País</span>
-              <span className="detail-value">México</span>
-            </div>
-          </div>
-
-          <p className="status-quote">
-            {mensaje}
-          </p>
-
-        </div>
-      </div>
-    </div>
+    <main className="app">
+      <header className="app-header">
+        <h1>Perfiles de Personas</h1>
+      </header>
+      <section className="tarjetas-container">
+        {personas.map((persona) => (
+          <Tarjeta
+            key={persona.nombre}
+            nombre={persona.nombre}
+            carrera={persona.carrera}
+            edad={persona.edad}
+            imagen={persona.imagen}
+          />
+        ))}
+      </section>
+    </main>
   );
 }
 

@@ -1,4 +1,3 @@
-/* Variables para personalizar colores rápidamente */
 :root {
   --primary-gradient: linear-gradient(135deg, #00dbde 0%, #fc00ff 100%);
   --glass-bg: rgba(255, 255, 255, 0.9);
@@ -6,32 +5,55 @@
   --text-light: #64748b;
 }
 
-/* Contenedor principal con fondo suave */
-.profile-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-color: #f1f5f9;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+body {
+  background:
+    radial-gradient(circle at top left, rgba(0, 219, 222, 0.18), transparent 35%),
+    linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
 }
 
-/* Tarjeta principal */
+.app {
+  width: 100%;
+  min-height: 100vh;
+  padding: 48px 24px 64px;
+  box-sizing: border-box;
+}
+
+.app-header {
+  margin-bottom: 32px;
+}
+
+.app-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0f766e;
+  margin-bottom: 12px;
+}
+
+.tarjetas-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
 .profile-card {
   width: 100%;
-  max-width: 350px;
   background: var(--glass-bg);
   border-radius: 24px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  transition: transform 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .profile-card:hover {
   transform: translateY(-10px);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
 }
 
-/* Sección de la imagen con el degradado colorido */
 .image-section {
   height: 120px;
   background: var(--primary-gradient);
@@ -47,17 +69,15 @@
   object-fit: cover;
   border: 4px solid white;
   position: absolute;
-  top: 40px; /* Hace que la foto sobresalga */
+  top: 40px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 
-/* Espaciado para compensar la foto que sobresale */
 .info-section {
   padding: 50px 25px 30px;
   text-align: center;
 }
 
-/* Encabezado */
 .profile-header {
   margin-bottom: 25px;
 }
@@ -74,12 +94,11 @@
   margin-top: 8px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #6366f1; /* Un azul vibrante */
+  color: #6366f1;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-/* Grid de detalles más limpio */
 .details-grid {
   display: flex;
   flex-direction: column;
@@ -110,14 +129,19 @@
   font-weight: 700;
 }
 
-/* El mensaje de edad (Status) */
 .status-quote {
   font-size: 0.85rem;
   font-weight: 600;
   padding: 10px;
   border-radius: 10px;
-  background: #f0fdf4; /* Fondo verde suave */
-  color: #16a34a; /* Texto verde fuerte */
+  background: #f0fdf4;
+  color: #16a34a;
   margin: 0;
   border: 1px dashed #bbf7d0;
+}
+
+.status-quote.is-minor {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
 }
